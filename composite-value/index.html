@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Composite Value | GeoFlow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f7f6;color:#133839}
+header{background:#0a383e;color:white;position:relative;overflow:hidden}
+main,nav,.intro{width:min(1120px,91%);margin:auto;position:relative}
+nav,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:22px 0;border-bottom:1px solid #ffffff30}
+.brand{font-size:26px;font-weight:700;letter-spacing:-1px}
+button,a,input,select{font:inherit;border:1px solid #cbdad8;border-radius:9px;padding:10px 16px;background:white;color:inherit}
+button,a{font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{filter:brightness(.94)}
+nav button{background:#123f44;border-color:#ffffff55}
+.primary{background:#a3efd1;color:#0a383e;border-color:transparent}
+.intro{padding:44px 0 54px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,60px);letter-spacing:-2px;line-height:1.2}
+.intro p{color:#c6dfdf;margin-top:12px}
+#terrain{position:absolute;right:-70px;bottom:-20px;width:min(66%,900px);height:120%;opacity:.7}
+#tabs{display:flex;gap:clamp(12px,3vw,38px);border-bottom:1px solid #cddad6;overflow:auto}
+#tabs button{white-space:nowrap;border:0;border-radius:0;background:none;padding:22px 2px 17px;color:#537071;border-bottom:3px solid transparent;font-size:15px}
+#tabs [aria-pressed=true]{color:#006854;border-color:#007a64}
+.toolbar{margin:32px 0 20px;flex-wrap:wrap}
+h2{letter-spacing:-.8px}
+#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:20px}
+article{background:white;border-radius:16px;border:1px solid #d7e3df;padding:26px;box-shadow:0 4px 12px #103e3806}
+article small{font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#38716c}
+.icon{display:grid;place-items:center;background:#dcf5ee;border-radius:13px;width:52px;height:52px;color:#007861}
+.gis{color:#2b65aa;background:#e7efff}
+h3{font-size:23px;letter-spacing:-.6px;margin:20px 0 8px}
+article p,dialog p,footer{color:#567170;font-size:15px}
+article p{min-height:62px}
+article .row:last-child{margin-top:16px}
+.launch{background:#086854;color:white;border-color:transparent}
+footer{margin:40px 0;border-top:1px solid #d7e3df;padding-top:20px}
+dialog{width:min(460px,95%);color:inherit;border:0;border-radius:16px;padding:26px}
+dialog::backdrop{background:#06283099}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0}
+label input,select{display:block;width:100%;margin-top:5px;font-weight:400}
+dialog p{margin:10px 0}
+#viewer{position:fixed;inset:0;background:white;z-index:2}
+#viewer button{border:0;height:46px;color:#086854}
+iframe{display:block;width:100%;height:calc(100% - 46px);border:0}
+[hidden]{display:none!important}
+@media(max-width:660px){nav{flex-wrap:wrap}nav button{padding:8px;font-size:12px}.brand{font-size:20px;gap:5px}.row{gap:6px}#terrain{opacity:.25;width:100%}#tabs{flex-wrap:wrap;gap:0 16px;padding:10px 0}#tabs button{padding:8px 0;font-size:14px}.intro{padding:32px 0}.toolbar{margin:22px 0}article{padding:20px}#search{width:100%}}
+</style></head>
+<body>
+<style>
+.gfnav,.gfend{background:#093940;color:white;font:15px/1.55 system-ui,sans-serif}
+.gfnav>div,.gfend>div{width:min(1120px,91%);margin:auto;padding:16px 0;display:flex;align-items:center;gap:22px}
+.gfnav a,.gfend a{color:#def8f4;padding:0;background:none;border:none;border-radius:0;text-decoration:none;font-size:14px;font-weight:600}
+.gfnav a:hover,.gfend a:hover{text-decoration:underline}
+.gfnav .gfbrand{display:flex;align-items:center;gap:10px;color:white;font-size:25px;letter-spacing:-1px;margin-right:auto}
+.gfbrand img{width:50px;height:50px}
+.gfend{margin-top:54px}
+.gfend>div{display:block;padding:26px 0}
+.gfend p{font:14px/1.6 system-ui,sans-serif;color:#c4dedd;margin:6px 0 14px;max-width:950px}
+.gfend a{text-decoration:underline}
+@media(max-width:550px){.gfnav>div{gap:10px}.gfnav a{font-size:12px}.gfnav .gfbrand{font-size:20px}.gfbrand img{width:38px;height:38px}}
+@media print{.gfnav,.gfend a{display:none}.gfend,.gfend p{color:black;background:white}}
+</style>
+<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">GeoFlow</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><main><div style="padding:38px 0 24px"><a href="../index.html#tools" style="background:none;border:none;padding:0;color:#086854">← All tools</a><h1 style="margin:16px 0;font-size:clamp(30px,5vw,46px)">Composite Value</h1><p>Calculate an area-weighted mean from GIS polygon attributes. Use non-overlapping areas in the same units and values measured on the same scale.</p></div>
+<article><div class="row"><h2>Polygon values</h2><button id="plus">＋ Add row</button></div>
+<div style="overflow:auto;margin:20px 0"><table style="width:100%;text-align:left"><thead><tr><th>Polygon</th><th>Area</th><th>Value</th><th>Weight</th><th></th></tr></thead><tbody id="parts"></tbody></table></div>
+<div class="row"><button id="clear">Reset</button><button id="example">Load example</button></div></article>
+<article style="margin-top:18px;background:#e1f4ed"><strong>Composite value</strong><h2 id="result" aria-live="polite">—</h2><div id="summary"></div><div>Σ (area × value) ÷ Σ area</div></article></main>
+<style>#parts input{width:100%;padding:9px;min-width:76px}#parts td{padding:4px}#parts button{padding:8px}#parts input:invalid{border-color:#b33}</style>
+<script>
+const parts=document.getElementById('parts')
+function calculate(){
+ let total=0,sum=0,valid=true
+ for(const row of parts.rows){
+ const [a,b]=row.querySelectorAll('input[type=number]')
+ if(!(a.valueAsNumber>0)||!Number.isFinite(b.valueAsNumber))valid=false
+ total+=a.valueAsNumber
+ sum+=a.valueAsNumber*b.valueAsNumber
+ }
+ valid=valid&&total>0&&Number.isFinite(sum/total)
+ for(const row of parts.rows)row.cells[3].textContent=valid?(100*row.cells[1].firstChild.valueAsNumber/total).toFixed(2)+'%':'—'
+ document.getElementById('result').textContent=valid?Number((sum/total).toPrecision(10)):'—'
+ document.getElementById('summary').textContent=valid?'Total area · '+Number(total.toPrecision(10)):'Enter a positive area and a value for each row.'
+}
+function addRow(name='',a='',v=''){
+ const row=parts.insertRow()
+ for(const [label,value] of [['Polygon',name],['Area',a],['Value',v]]){
+ const field=document.createElement('input')
+ if(label!=='Polygon'){field.type='number';field.step='any'}
+ if(label==='Area')field.min='0'
+ field.setAttribute('aria-label',label);field.value=value;row.insertCell().append(field)
+ }
+ row.insertCell()
+ const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Remove polygon')
+ del.onclick=()=>{row.remove();calculate()};row.insertCell().append(del);calculate()
+}
+function resetRows(sample){
+ if(parts.querySelector('input')&&Array.from(parts.querySelectorAll('input')).some(i=>i.value)&&!confirm('Replace the current rows?'))return
+ parts.replaceChildren()
+ if(sample){addRow('Pavement',4,.9);addRow('Grass',6,.25)}else{addRow();addRow()}
+}
+parts.oninput=calculate
+document.getElementById('plus').onclick=()=>addRow()
+document.getElementById('clear').onclick=()=>resetRows(false)
+document.getElementById('example').onclick=()=>resetRows(true)
+resetRows(false)
+</script>
+<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>GeoFlow provides preliminary calculations for planning and education. Results depend on the inputs, assumptions and methods selected. Verify site data, units, equations and current agency requirements independently. Have a qualified licensed engineer review the results before using them for design, permitting, construction or safety decisions. GeoFlow is independent of NDOT and NOAA. No warranty of accuracy, completeness or fitness for a particular project is provided.</p></div></div></body></html>

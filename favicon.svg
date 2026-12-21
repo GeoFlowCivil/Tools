@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112">
+<title>GeoFlow — Confluence</title>
+<defs>
+<linearGradient id="crest" x1="0" y1="1" x2=".85" y2="0"><stop stop-color="#009fba"/><stop offset="1" stop-color="#a4ffd8"/></linearGradient>
+<linearGradient id="tide"><stop stop-color="#49d5e6"/><stop offset="1" stop-color="#2682df"/></linearGradient>
+</defs>
+<circle cx="56" cy="56" r="55" fill="#093940"/>
+<path fill="url(#crest)" d="M12 69C1 24 57-13 94 29C70 17 45 25 39 44C33 62 50 71 61 57C58 81 25 76 28 48C21 54 18 63 19 74Z"/>
+<path fill="#72ecd0" d="M47 51C46 35 67 25 85 32C68 33 67 48 47 51Z"/>
+<path fill="url(#tide)" d="M53 76C74 69 69 40 98 38C112 73 82 106 51 103C73 97 87 79 85 60C78 74 68 80 53 76Z"/>
+<path fill="url(#crest)" d="M16 77C38 56 50 96 75 78C61 101 36 72 23 86Z"/>
+<path fill="url(#tide)" d="M28 90C39 84 48 96 60 92C51 101 38 99 28 90Z"/>
+</svg>
