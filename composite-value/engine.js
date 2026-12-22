@@ -154,7 +154,7 @@ async function run({id,fields,stat,size,no}){
  return '"'+x.replaceAll('"','""')+'"'
  }).join(',')).join('\r\n'))
  const xlsx=workbook(rows)
- files['GA_Zonal_Statistics.xlsx']=xlsx;files['GA_Zonal_Statistics.csv']=csv
+ files['Subbasin_Statistics.xlsx']=xlsx;files['Subbasin_Statistics.csv']=csv
  const zip=fflate.zipSync(files,{level:1})
  postMessage({rows,csv,xlsx,zip},[csv.buffer,xlsx.buffer,zip.buffer])
 }

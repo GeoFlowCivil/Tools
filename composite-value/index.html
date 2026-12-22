@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Composite Value | GeoFlow</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Area-Weighted Values | GeoFlow</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f7f6;color:#133839}
 header{background:#0a383e;color:white;position:relative;overflow:hidden}
@@ -96,7 +96,7 @@ tr:nth-child(even){background:#f7faf8}
 @media(max-width:830px){.layout{grid-template-columns:minmax(0,1fr)}.box{padding:14px}#tabs{gap:14px}}
 </style>
 <main>
-<div class="hero"><div class="tag">GIS &nbsp; / &nbsp; GREEN-AMPT</div><h1>Composite Value</h1><p>Calculate raster-based land-use and soil statistics for each subbasin. Your ZIP files are processed in this browser.</p></div>
+<div class="hero"><div class="tag">GIS &nbsp; / &nbsp; ZONAL STATISTICS</div><h1>Area-Weighted Values</h1><p>MEAN estimates the area-weighted average using equal-area raster cells. MIN and MAX report the lowest and highest cell values. Your ZIP files are processed in this browser.</p></div>
 <div class="layout">
 <div class="box">
 <div class="row"><h2>1 &nbsp; Layers</h2><button onclick="location.reload()" style="padding:5px 12px">Reset</button></div>
@@ -222,7 +222,7 @@ else{
  busy=false
  if(d.preview)return showLayer(d)
  table('resultTable','Subbasin statistics · '+$('stat').value,d.rows[0],d.rows.slice(1))
- for(const [key,label,name] of [['xlsx','Excel','GA_Zonal_Statistics.xlsx'],['csv','CSV','GA_Zonal_Statistics.csv'],['zip','All outputs (.zip)','GreenAmpt_Results.zip']]){
+ for(const [key,label,name] of [['xlsx','Excel','Subbasin_Statistics.xlsx'],['csv','CSV','Subbasin_Statistics.csv'],['zip','All outputs (.zip)','Subbasin_Results.zip']]){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d[key]]));urls.push(a.href);a.download=name;a.textContent=label;$('links').append(a)
  }
  state('Analysis complete.');view('results')
