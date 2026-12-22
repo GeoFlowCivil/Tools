@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Rational Method NDOT | GeoFlow</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Rational Method NDOT | CivilWaterLab</title>
 <style>
 /* required styles */
 
@@ -716,6 +716,7 @@ label[for=rainDepth]{width:clamp(16px,4vw,65px)}
 #interp label{width:165px}#storm{width:118px}#rain .selected{background:#d4f1ec;color:#065f58;font-weight:bold}label[for=tc]{width:auto;white-space:nowrap}#alert{color:#ab391d}
 @media(max-width:900px){main{display:block}aside{position:static;max-height:none}nav{gap:7px}nav svg{display:none}section,aside{padding:16px}label{width:85px}input,output{width:118px}.row{gap:8px}nav button{padding:7px}small{letter-spacing:1px}}
 @media print{header{background:white;color:black}button,aside,.btn,details,svg,small{display:none}main{display:block}section{padding:6px;margin:0;break-inside:avoid}.row{margin:2px}input,output,select{height:26px;padding:2px}h3,hr,p{margin:5px}}
+@media(max-width:390px){.gfnav .gfbrand{font-size:17px;gap:5px}.gfnav>div{gap:7px;flex-wrap:wrap}}
 </style>
 <body><style>
 .gfnav,.gfend{background:#093940;color:white;font:15px/1.55 system-ui,sans-serif}
@@ -731,7 +732,7 @@ label[for=rainDepth]{width:clamp(16px,4vw,65px)}
 @media(max-width:550px){.gfnav>div{gap:10px}.gfnav a{font-size:12px}.gfnav .gfbrand{font-size:20px}.gfbrand img{width:38px;height:38px}}
 @media print{.gfnav,.gfend a{display:none}.gfend,.gfend p{color:black;background:white}}
 </style>
-<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">GeoFlow</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><header><svg style="position:absolute;right:9%;opacity:.24" width="550" height="110" id="lines"></svg>
+<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">CivilWaterLab</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><header><svg style="position:absolute;right:9%;opacity:.24" width="550" height="110" id="lines"></svg>
 <nav><svg width="50" height="50" viewBox="0 0 50 50"><rect width="50" height="50" rx="13" fill="#087e91"/><path stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round" d="M10 19q7-7 15-2t15-2M10 27q7-7 15-2t15-2M10 35q7-7 15-2t15-2"/></svg>
 <div><small>RATIONAL METHOD</small><h1>Peak Flow Calculator</h1></div>
 <button id="reset">↺ &nbsp;Reset</button><button onclick="print()">Print</button></nav></header>
@@ -1078,4 +1079,4 @@ $('download').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 </script>
-<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>GeoFlow provides preliminary calculations for planning and education. Results depend on the inputs, assumptions and methods selected. Verify site data, units, equations and current agency requirements independently. Have a qualified licensed engineer review the results before using them for design, permitting, construction or safety decisions. GeoFlow is independent of NDOT and NOAA. No warranty of accuracy, completeness or fitness for a particular project is provided.</p></div></div></body></html>
+<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>CivilWaterLab provides preliminary calculations for planning and education. Results depend on the inputs, assumptions and methods selected. Verify site data, units, equations and current agency requirements independently. Have a qualified licensed engineer review the results before using them for design, permitting, construction or safety decisions. CivilWaterLab is independent of NDOT and NOAA. No warranty of accuracy, completeness or fitness for a particular project is provided.</p></div></div></body></html>

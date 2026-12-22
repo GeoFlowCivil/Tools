@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Area-Weighted Values | GeoFlow</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><title>Area-Weighted Values | CivilWaterLab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f7f6;color:#133839}
 header{background:#0a383e;color:white;position:relative;overflow:hidden}
@@ -43,6 +43,7 @@ dialog p{margin:10px 0}
 iframe{display:block;width:100%;height:calc(100% - 46px);border:0}
 [hidden]{display:none!important}
 @media(max-width:660px){nav{flex-wrap:wrap}nav button{padding:8px;font-size:12px}.brand{font-size:20px;gap:5px}.row{gap:6px}#terrain{opacity:.25;width:100%}#tabs{flex-wrap:wrap;gap:0 16px;padding:10px 0}#tabs button{padding:8px 0;font-size:14px}.intro{padding:32px 0}.toolbar{margin:22px 0}article{padding:20px}#search{width:100%}}
+@media(max-width:390px){.gfnav .gfbrand{font-size:17px;gap:5px}.gfnav>div{gap:7px;flex-wrap:wrap}}
 </style></head>
 <body>
 <style>
@@ -59,7 +60,7 @@ iframe{display:block;width:100%;height:calc(100% - 46px);border:0}
 @media(max-width:550px){.gfnav>div{gap:10px}.gfnav a{font-size:12px}.gfnav .gfbrand{font-size:20px}.gfbrand img{width:38px;height:38px}}
 @media print{.gfnav,.gfend a{display:none}.gfend,.gfend p{color:black;background:white}}
 </style>
-<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">GeoFlow</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><link rel="stylesheet" href="leaflet.css">
+<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">CivilWaterLab</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><link rel="stylesheet" href="leaflet.css">
 <style>
 main{width:min(1300px,94%)}
 .hero{padding:30px 0 24px}.hero h1{font-size:clamp(29px,3vw,42px);letter-spacing:-1.5px}
@@ -243,5 +244,5 @@ $('run').onclick=()=>{
  worker.postMessage({id:$('idField').value,fields:selected(),size,no,stat:$('stat').value})
 }
 </script>
-<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>GeoFlow is an independently developed engineering platform intended for preliminary calculations, educational purposes, and engineering reference. It is not affiliated with, endorsed by, or maintained by any government agency or regulatory authority.</p><p>Calculation results depend on user-provided inputs, assumptions, and selected methodologies. Users are responsible for independently verifying all results, applicable design standards, and current regulatory requirements. Professional engineering judgment and appropriate review are required before using these results for design, permitting, or construction.</p><p>GeoFlow is provided without warranty of accuracy, completeness, or suitability for any particular application.</p></div></div>
+<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>CivilWaterLab is an independently developed engineering platform intended for preliminary calculations, educational purposes, and engineering reference. It is not affiliated with, endorsed by, or maintained by any government agency or regulatory authority.</p><p>Calculation results depend on user-provided inputs, assumptions, and selected methodologies. Users are responsible for independently verifying all results, applicable design standards, and current regulatory requirements. Professional engineering judgment and appropriate review are required before using these results for design, permitting, or construction.</p><p>CivilWaterLab is provided without warranty of accuracy, completeness, or suitability for any particular application.</p></div></div>
 </body></html>
