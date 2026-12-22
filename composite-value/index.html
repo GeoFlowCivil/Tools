@@ -59,48 +59,189 @@ iframe{display:block;width:100%;height:calc(100% - 46px);border:0}
 @media(max-width:550px){.gfnav>div{gap:10px}.gfnav a{font-size:12px}.gfnav .gfbrand{font-size:20px}.gfbrand img{width:38px;height:38px}}
 @media print{.gfnav,.gfend a{display:none}.gfend,.gfend p{color:black;background:white}}
 </style>
-<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">GeoFlow</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><main><div style="padding:38px 0 24px"><a href="../index.html#tools" style="background:none;border:none;padding:0;color:#086854">← All tools</a><h1 style="margin:16px 0;font-size:clamp(30px,5vw,46px)">Composite Value</h1><p>Calculate an area-weighted mean from GIS polygon attributes. Use non-overlapping areas in the same units and values measured on the same scale.</p></div>
-<article><div class="row"><h2>Polygon values</h2><button id="plus">＋ Add row</button></div>
-<div style="overflow:auto;margin:20px 0"><table style="width:100%;text-align:left"><thead><tr><th>Polygon</th><th>Area</th><th>Value</th><th>Weight</th><th></th></tr></thead><tbody id="parts"></tbody></table></div>
-<div class="row"><button id="clear">Reset</button><button id="example">Load example</button></div></article>
-<article style="margin-top:18px;background:#e1f4ed"><strong>Composite value</strong><h2 id="result" aria-live="polite">—</h2><div id="summary"></div><div>Σ (area × value) ÷ Σ area</div></article></main>
-<style>#parts input{width:100%;padding:9px;min-width:76px}#parts td{padding:4px}#parts button{padding:8px}#parts input:invalid{border-color:#b33}</style>
+<div class="gfnav"><div><a class="gfbrand" href="../index.html"><img src="../gtk.svg" alt="">GeoFlow</a><a href="../index.html#tools">All tools</a><a href="#disclaimer">Disclaimer</a></div></div><link rel="stylesheet" href="leaflet.css">
+<style>
+main{width:min(1300px,94%)}
+.hero{padding:30px 0 24px}.hero h1{font-size:clamp(29px,3vw,42px);letter-spacing:-1.5px}
+.hero p,.hint,details{color:#4d6869;font-size:14px;margin:7px 0}
+.tag{font-size:12px;color:#007565;letter-spacing:2px;font-weight:700}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.box{background:white;border:1px solid #d7e3df;border-radius:14px;padding:20px;min-width:0}
+.box h2{font-size:19px}.box h3{font-size:17px;margin:15px 0 8px}
+.box label{margin:10px 0;font-size:14px}
+.box :is(input,select){font-size:14px;padding:9px;color:#143738;background:white;min-width:0;width:100%}
+.box input[type=checkbox]{width:auto;margin:0 4px;accent-color:#08725d}
+.box input[type=file]{font-size:13px;background:#f6faf8}
+input::file-selector-button{border:0;border-radius:5px;background:#d9f0e9;color:#075d4c;padding:7px 10px;margin-right:10px;cursor:pointer}
+.box hr{border:none;border-top:1px solid #d7e3df;margin:17px 0}
+#fields{max-height:150px;overflow:auto;background:#f5f9f8;border-radius:8px;padding:4px 8px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#fields label{font-weight:500;overflow-wrap:anywhere;margin:4px 0}
+#run,progress{width:100%;margin-top:10px;accent-color:#08725d}
+button:disabled{opacity:.5;cursor:default}
+summary{cursor:pointer;font-weight:600}
+#tabs{gap:22px}#tabs button{padding-top:0}
+#map{height:clamp(330px,52vh,620px);border-radius:10px;background:#e3ece9;z-index:0}
+#map a{padding:0;border:0;font:inherit;background:transparent}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.controls button,.controls a{padding:7px 11px;font-size:13px}
+#soilToggle{accent-color:#007d67}#zoneToggle{accent-color:#c86b10}
+#status{overflow-wrap:anywhere}
+.scroll{max-height:390px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;white-space:nowrap}
+td,th{padding:9px 14px;border-bottom:1px solid #e3ebe7}th{position:sticky;top:0;background:#e2f2ed}
+tr:nth-child(even){background:#f7faf8}
+#links{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+#links a{background:#086854;color:white}
+#fallback{padding:0;border:none;background:none;color:#076650;text-decoration:underline}
+@media(max-width:830px){.layout{grid-template-columns:minmax(0,1fr)}.box{padding:14px}#tabs{gap:14px}}
+</style>
+<main>
+<div class="hero"><div class="tag">GIS &nbsp; / &nbsp; GREEN-AMPT</div><h1>Composite Value</h1><p>Calculate raster-based land-use and soil statistics for each subbasin. Your ZIP files are processed in this browser.</p></div>
+<div class="layout">
+<div class="box">
+<div class="row"><h2>1 &nbsp; Layers</h2><button onclick="location.reload()" style="padding:5px 12px">Reset</button></div>
+<label>Land use and soil<input type="file" id="soil" accept=".zip"></label><div class="hint" id="soilInfo"></div>
+<label>Subbasins<input type="file" id="zones" accept=".zip"></label><div class="hint" id="zonesInfo"></div>
+<details><summary>Shapefile requirements</summary>Use one polygon layer per ZIP with matching .shp, .shx, .dbf and .prj files. At least one layer must use a projected coordinate system. Give each subbasin a unique ID.</details>
+<hr><h2>2 &nbsp; Zonal statistics</h2>
+<div id="settings">
+<label>Subbasin ID<select id="idField"><option value="">Load subbasins</option></select></label>
+<div style="font-size:14px;font-weight:600">Land-use value fields</div>
+<div id="fields" class="hint" style="display:block">Load land use and soil</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<label>Statistic<select id="stat"><option>MEAN</option><option>MIN</option><option>MAX</option></select></label>
+<label>Cell size<input id="size" type="number" min="0.000001" step="any" value="30"></label></div>
+<div id="crs" class="hint"></div>
+<details><summary>Raster options</summary><label>NoData value<input id="no" type="number" step="any" value="-9999"></label>Choose a value outside the data range. Only valid cells with centers inside a subbasin contribute to its statistics.</details>
+</div>
+<button class="launch" id="run" disabled>Run analysis →</button>
+<progress id="progress" max="100" hidden></progress><div role="status" class="hint" id="status">Select two ZIP files to begin.</div>
+</div>
+<div class="box">
+<div id="tabs"><button data-view="mapView">Map</button><button data-view="attributes">Attributes</button><button data-view="results">Results</button></div>
+<div id="mapView">
+<div class="controls"><label style="color:#007d67"><input id="soilToggle" type="checkbox" checked>Land use and soil</label><label style="color:#a95208"><input id="zoneToggle" type="checkbox" checked>Subbasins</label><button id="fit">Fit layers</button></div>
+<div id="map"></div><p class="hint">Select a polygon to inspect its attributes. The basemap requests map tiles from Esri for the displayed area.</p></div>
+<div id="attributes" hidden><div id="soilTable">Load a layer to inspect its attributes.</div><div id="zonesTable"></div></div>
+<div id="results" hidden><div id="resultTable" class="hint">Run the analysis to view subbasin statistics.</div><div id="links"></div></div>
+<hr><details><summary>Method and browser limits</summary><p class="hint">GDAL aligns the layers to the projected land-use CRS, or the subbasin CRS when land use is geographic. Each field is rasterized separately. Where polygons overlap, the last valid land-use feature wins. A dash indicates no valid cells. Check your layers and cell size before using the results.</p><p class="hint">Browser memory limits apply. The maximum grid is 16 million cells per field. For larger grids, try the <a id="fallback" href="https://composite-values-gis-tool.streamlit.app/" rel="noopener" target="_blank">original Streamlit app ↗</a>. That version processes uploads on its server.</p></details>
+</div></div></main>
+<script src="leaflet.js"></script>
 <script>
-const parts=document.getElementById('parts')
-function calculate(){
- let total=0,sum=0,valid=true
- for(const row of parts.rows){
- const [a,b]=row.querySelectorAll('input[type=number]')
- if(!(a.valueAsNumber>0)||!Number.isFinite(b.valueAsNumber))valid=false
- total+=a.valueAsNumber
- sum+=a.valueAsNumber*b.valueAsNumber
+const $=id=>document.getElementById(id),drawn={},loaded={},urls=[]
+const map=L.map('map',{preferCanvas:true}).setView([39,-117],6)
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles © Esri, USGS, GIS community'}).addTo(map)
+const worker=location.protocol==='file:'?null:new Worker('engine.js')
+let busy=false,target=false
+const selected=()=>Array.from(document.querySelectorAll('#fields input:checked'),el=>el.value)
+function state(text,error=false){
+ $('status').textContent=text;$('status').style.color=error?'#ab351f':'#365e59'
+ document.querySelectorAll('#settings input,#settings select,#soil,#zones').forEach(el=>el.disabled=busy||!worker)
+ $('run').disabled=busy||!target||!loaded.soil||!loaded.zones||!selected().length||!$('idField').value
+ $('progress').hidden=!busy
+}
+function view(id){
+ for(const b of document.querySelectorAll('[data-view]')){
+ const show=b.dataset.view===id
+ b.setAttribute('aria-pressed',show);$(b.dataset.view).hidden=!show
  }
- valid=valid&&total>0&&Number.isFinite(sum/total)
- for(const row of parts.rows)row.cells[3].textContent=valid?(100*row.cells[1].firstChild.valueAsNumber/total).toFixed(2)+'%':'—'
- document.getElementById('result').textContent=valid?Number((sum/total).toPrecision(10)):'—'
- document.getElementById('summary').textContent=valid?'Total area · '+Number(total.toPrecision(10)):'Enter a positive area and a value for each row.'
+ map.invalidateSize()
 }
-function addRow(name='',a='',v=''){
- const row=parts.insertRow()
- for(const [label,value] of [['Polygon',name],['Area',a],['Value',v]]){
- const field=document.createElement('input')
- if(label!=='Polygon'){field.type='number';field.step='any'}
- if(label==='Area')field.min='0'
- field.setAttribute('aria-label',label);field.value=value;row.insertCell().append(field)
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(b.dataset.view)
+view('mapView')
+function invalidate(){
+ urls.splice(0).forEach(url=>URL.revokeObjectURL(url))
+ $('links').replaceChildren();$('resultTable').textContent='Run the analysis to view subbasin statistics.'
+}
+$('settings').oninput=()=>{invalidate();state('Settings changed. Run the analysis to update results.')}
+function table(container,title,headers,rows){
+ const box=$(container),heading=document.createElement('h3'),wrap=document.createElement('div'),t=document.createElement('table'),more=document.createElement('button')
+ heading.textContent=title+' · '+rows.length
+ wrap.className='scroll';wrap.append(t);box.replaceChildren(heading,wrap,more)
+ const head=t.createTHead().insertRow()
+ headers.forEach(x=>head.appendChild(document.createElement('th')).textContent=x)
+ const body=t.createTBody()
+ let i=0
+ function fill(){
+ const end=Math.min(rows.length,i+150)
+ while(i<end){
+ const row=body.insertRow()
+ for(const v of rows[i++])row.insertCell().textContent=v??'—'
  }
- row.insertCell()
- const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Remove polygon')
- del.onclick=()=>{row.remove();calculate()};row.insertCell().append(del);calculate()
+ more.hidden=i===rows.length
+ }
+ more.textContent='Show more';more.onclick=fill;fill()
 }
-function resetRows(sample){
- if(parts.querySelector('input')&&Array.from(parts.querySelectorAll('input')).some(i=>i.value)&&!confirm('Replace the current rows?'))return
- parts.replaceChildren()
- if(sample){addRow('Pavement',4,.9);addRow('Grass',6,.25)}else{addRow();addRow()}
+function fit(){
+ const bounds=L.latLngBounds([])
+ for(const layer of Object.values(drawn))if(map.hasLayer(layer))bounds.extend(layer.getBounds())
+ if(bounds.isValid())map.fitBounds(bounds,{padding:[20,20],maxZoom:16})
 }
-parts.oninput=calculate
-document.getElementById('plus').onclick=()=>addRow()
-document.getElementById('clear').onclick=()=>resetRows(false)
-document.getElementById('example').onclick=()=>resetRows(true)
-resetRows(false)
+$('fit').onclick=fit
+function toggle(){
+ for(const [key,layer] of Object.entries(drawn)){
+ if($(key==='soil'?'soilToggle':'zoneToggle').checked)layer.addTo(map);else layer.remove()
+ }
+ drawn.zones?.bringToFront()
+}
+$('soilToggle').onchange=$('zoneToggle').onchange=toggle
+function showLayer({key,preview,fields,crs,units,target:proj}){
+ loaded[key]=true;target=!!proj
+ $(key+'Info').textContent=preview.length+' features · '+crs
+ $('crs').textContent=proj?'Cell size in '+units+' · '+proj:'A projected CRS is required.'
+ const names=fields.map(f=>f.name)
+ if(key==='zones'){
+ $('idField').replaceChildren(...names.map(n=>new Option(n,n,false,n==='BasinID')))
+ }else{
+ const numeric=fields.filter(f=>['Integer','Integer64','Real'].includes(f.type)).map(f=>f.name)
+ const defaults=numeric.filter(n=>['XKSAT','PSIF','XKSAT_N','XKSAT_D'].includes(n))
+ $('fields').style.display='grid';$('fields').replaceChildren()
+ numeric.forEach((n,i)=>{
+ const cb=document.createElement('input'),label=document.createElement('label')
+ cb.type='checkbox';cb.value=n;cb.checked=defaults.length?defaults.includes(n):i===0
+ label.append(cb,n);$('fields').append(label)
+ })
+ if(!numeric.length)$('fields').textContent='No numeric fields available.'
+ }
+ table(key+'Table',key==='soil'?'Land use and soil':'Subbasins',names,preview.map(f=>names.map(n=>f.properties[n])))
+ drawn[key]=L.geoJSON(preview,{style:key==='soil'?{color:'#00735d',weight:1,fillOpacity:.32}:{color:'#c46209',weight:2.5,fillOpacity:.07},onEachFeature:(f,l)=>l.bindPopup(()=>{
+ const box=document.createElement('div');box.style='max-height:175px;overflow:auto'
+ for(const n of names){const line=document.createElement('div');line.textContent=n+' · '+(f.properties[n]??'—');box.append(line)}
+ return box
+ })})
+ toggle();view('mapView');fit()
+ state(!loaded.soil||!loaded.zones?'Choose the second ZIP file.':!target?'At least one layer needs a projected CRS.':!selected().length?'Select a numeric field.':'Ready to run.',loaded.soil&&loaded.zones&&!target)
+}
+function fail(msg){busy=false;state(msg,true)}
+if(!worker)state('Open this page through GitHub Pages or a local web server to run GIS processing.',true)
+else{
+ worker.onerror=e=>fail(e.message||'Could not load GIS engine. Reload the page.')
+ worker.onmessage=({data:d})=>{
+ if(d.error)return fail(d.error)
+ if(d.percent){$('progress').value=d.percent;state(d.message);return}
+ busy=false
+ if(d.preview)return showLayer(d)
+ table('resultTable','Subbasin statistics · '+$('stat').value,d.rows[0],d.rows.slice(1))
+ for(const [key,label,name] of [['xlsx','Excel','GA_Zonal_Statistics.xlsx'],['csv','CSV','GA_Zonal_Statistics.csv'],['zip','All outputs (.zip)','GreenAmpt_Results.zip']]){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d[key]]));urls.push(a.href);a.download=name;a.textContent=label;$('links').append(a)
+ }
+ state('Analysis complete.');view('results')
+ if(innerWidth<831)$('tabs').scrollIntoView()
+ }
+}
+for(const key of ['soil','zones'])$(key).onchange=()=>{
+ const file=$(key).files[0];if(!file)return
+ invalidate();busy=true;loaded[key]=false;drawn[key]?.remove();delete drawn[key]
+ $(key+'Table').replaceChildren();$(key+'Info').textContent=''
+ $('progress').removeAttribute('value');state('Reading '+file.name+'…')
+ worker.postMessage({key,file})
+}
+$('run').onclick=()=>{
+ const size=$('size').valueAsNumber,no=$('no').valueAsNumber
+ if(!Number.isFinite(size)||size<.000001||!Number.isFinite(no))return fail('Enter a positive cell size and a numeric NoData value.')
+ invalidate();busy=true;$('progress').value=0;state('Starting analysis…')
+ worker.postMessage({id:$('idField').value,fields:selected(),size,no,stat:$('stat').value})
+}
 </script>
-<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>GeoFlow provides preliminary calculations for planning and education. Results depend on the inputs, assumptions and methods selected. Verify site data, units, equations and current agency requirements independently. Have a qualified licensed engineer review the results before using them for design, permitting, construction or safety decisions. GeoFlow is independent of NDOT and NOAA. No warranty of accuracy, completeness or fitness for a particular project is provided.</p></div></div></body></html>
+<div class="gfend" id="disclaimer"><div><strong>Engineering disclaimer</strong><p>GeoFlow is an independently developed engineering platform intended for preliminary calculations, educational purposes, and engineering reference. It is not affiliated with, endorsed by, or maintained by any government agency or regulatory authority.</p><p>Calculation results depend on user-provided inputs, assumptions, and selected methodologies. Users are responsible for independently verifying all results, applicable design standards, and current regulatory requirements. Professional engineering judgment and appropriate review are required before using these results for design, permitting, or construction.</p><p>GeoFlow is provided without warranty of accuracy, completeness, or suitability for any particular application.</p></div></div>
+</body></html>
